@@ -1,0 +1,489 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Passarinho.App">
+
+    <!-- As peças da interface. Cores, materiais, cantos e as peças que mudam de forma vêm do tema (Themes/*.xaml), carregado antes deste arquivo -->
+
+    <!-- Contorno do foco pelo teclado -->
+    <Style x:Key="Foco">
+        <Setter Property="Control.Template">
+            <Setter.Value><ControlTemplate><Border Margin="-5" CornerRadius="16" BorderBrush="{StaticResource Text}" BorderThickness="2" IsHitTestVisible="False"/></ControlTemplate></Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="FocoRedondo">
+        <Setter Property="Control.Template">
+            <Setter.Value><ControlTemplate><Ellipse Margin="-9" Stroke="{StaticResource Text}" StrokeThickness="2" IsHitTestVisible="False"/></ControlTemplate></Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="FocoDentro">
+        <Setter Property="Control.Template">
+            <Setter.Value><ControlTemplate><Border Margin="2" CornerRadius="8" BorderBrush="{StaticResource Text}" BorderThickness="2" IsHitTestVisible="False"/></ControlTemplate></Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Textos -->
+    <Style x:Key="H1" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource DisplayFont}"/>
+        <Setter Property="FontSize" Value="28"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource Text}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Body" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="Foreground" Value="{StaticResource Text}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="Small" TargetType="TextBlock" BasedOn="{StaticResource Body}">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="LineHeight" Value="20"/>
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+    </Style>
+
+    <!-- Aro: a lente do núcleo em miniatura, com o ícone dentro -->
+    <Style x:Key="Aro" TargetType="ContentControl">
+        <Setter Property="Width" Value="36"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="local:Ui.CorIcone" Value="{StaticResource Accent}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Metal}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <local:Peca CornerRadius="40" Background="{StaticResource Lente}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{StaticResource AroFio}" Sombra="{StaticResource AroSombra}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </local:Peca>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="AroApagado" TargetType="ContentControl" BasedOn="{StaticResource Aro}">
+        <Setter Property="local:Ui.CorIcone" Value="{StaticResource Faint}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource MetalApagado}"/>
+    </Style>
+
+    <!-- Ação principal -->
+    <Style x:Key="PrimaryButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource OnAccent}"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="MinHeight" Value="48"/>
+        <Setter Property="Padding" Value="20,0"/>
+        <Setter Property="Tag" Value="72"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid RenderTransformOrigin="0.5,0.5">
+                        <Border x:Name="linha" Margin="-5" CornerRadius="13" BorderBrush="{StaticResource Text}" BorderThickness="{StaticResource LinhaForte}" Opacity="0.45" IsHitTestVisible="False"/>
+                        <local:Peca x:Name="b" Background="{StaticResource Acrilico}" Sombra="{StaticResource Aceso}" CornerRadius="{StaticResource RButton}"/>
+                        <local:Enfeite x:Name="enfeite" Margin="1" Opacity="0.75" Tag="{TemplateBinding Tag}" IsHitTestVisible="False"/>
+                        <Border x:Name="luz" CornerRadius="{StaticResource RButton}" Background="White" Opacity="0"/>
+                        <Border x:Name="sombra" CornerRadius="{StaticResource RButton}" Background="Black" Opacity="0"/>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="luz" Property="Opacity" Value="{StaticResource Clareia}"/>
+                            <Setter TargetName="enfeite" Property="Opacity" Value="1"/>
+                            <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                                <ThicknessAnimation Storyboard.TargetName="linha" Storyboard.TargetProperty="Margin" To="-7" Duration="0:0:0.25"><ThicknessAnimation.EasingFunction><PowerEase Power="3"/></ThicknessAnimation.EasingFunction></ThicknessAnimation>
+                                <DoubleAnimation Storyboard.TargetName="linha" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2"/>
+                            </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                            <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                                <ThicknessAnimation Storyboard.TargetName="linha" Storyboard.TargetProperty="Margin" To="-5" Duration="0:0:0.25"><ThicknessAnimation.EasingFunction><PowerEase Power="3"/></ThicknessAnimation.EasingFunction></ThicknessAnimation>
+                                <DoubleAnimation Storyboard.TargetName="linha" Storyboard.TargetProperty="Opacity" To="0.45" Duration="0:0:0.2"/>
+                            </Storyboard></BeginStoryboard></Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="sombra" Property="Opacity" Value="{StaticResource Escurece}"/>
+                            <Trigger.EnterActions><BeginStoryboard><Storyboard><ThicknessAnimation Storyboard.TargetName="linha" Storyboard.TargetProperty="Margin" To="0" Duration="0:0:0.06"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                            <Trigger.ExitActions><BeginStoryboard><Storyboard><ThicknessAnimation Storyboard.TargetName="linha" Storyboard.TargetProperty="Margin" To="-7" Duration="0:0:0.2"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="b" Property="Background" Value="{StaticResource Poco}"/>
+                            <Setter TargetName="b" Property="Sombra" Value="{StaticResource BordaPoco}"/>
+                            <Setter TargetName="enfeite" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="linha" Property="Visibility" Value="Collapsed"/>
+                            <Setter Property="Foreground" Value="{StaticResource Faint}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Tecla: as outras ações. BorderBrush e afins são ignorados: o relevo vem do tema -->
+    <Style x:Key="GhostButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Text}"/>
+        <Setter Property="Background" Value="{StaticResource Tecla}"/>
+        <Setter Property="local:Ui.CorIcone" Value="{StaticResource TextSoft}"/>
+        <Setter Property="local:Ui.Canto" Value="{StaticResource RButton}"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="MinHeight" Value="48"/>
+        <Setter Property="Padding" Value="20,0"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <local:Peca x:Name="b" Background="{TemplateBinding Background}" Sombra="{StaticResource Relevo}" CornerRadius="{TemplateBinding local:Ui.Canto}"/>
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="{StaticResource Tecla2}"/>
+                            <Setter Property="local:Ui.CorIcone" Value="{StaticResource Accent}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Sombra" Value="{StaticResource Funda}"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="TeclaMenor" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+        <Setter Property="MinHeight" Value="36"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="12,0,14,0"/>
+        <Setter Property="local:Ui.Canto" Value="{StaticResource RMenor}"/>
+    </Style>
+    <Style x:Key="TeclaPerigo" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+        <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Danger}"/></Trigger></Style.Triggers>
+    </Style>
+
+    <!-- Só texto: "Ver todas" -->
+    <Style x:Key="Quieto" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource TextSoft}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocoDentro}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="b" CornerRadius="9" Padding="10,7" Background="Transparent"><ContentPresenter/></Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="{StaticResource Vidro}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="AvisoBotao" TargetType="Button" BasedOn="{StaticResource Quieto}">
+        <Setter Property="Foreground" Value="{StaticResource Bg}"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Padding="10,7" Background="Transparent"><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <!-- A faixa da mini janela inteira é um botão -->
+    <Style x:Key="MiniTudo" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle">
+            <Setter.Value><Style><Setter Property="Control.Template"><Setter.Value><ControlTemplate><Border Margin="4" CornerRadius="16" BorderBrush="{StaticResource Text}" BorderThickness="2" IsHitTestVisible="False"/></ControlTemplate></Setter.Value></Setter></Style></Setter.Value>
+        </Setter>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <!-- A cor do Minimum: um núcleo em miniatura que abre o painel -->
+    <Style x:Key="Amostra" TargetType="Button">
+        <Setter Property="Width" Value="44"/>
+        <Setter Property="Height" Value="44"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocoRedondo}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Ellipse x:Name="i" Stroke="#8E8E92" StrokeThickness="1.5" Fill="Transparent"/>
+                        <Ellipse Margin="6.5" Fill="{TemplateBinding Background}"/>
+                        <Ellipse Margin="6.5"><Ellipse.Fill><RadialGradientBrush Center="0.5,0" GradientOrigin="0.5,0" RadiusX="0.65" RadiusY="0.65"><GradientStop Color="#59FFFFFF"/><GradientStop Color="#00FFFFFF" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
+                    </Grid>
+                    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="i" Property="Stroke" Value="{StaticResource Text}"/></Trigger></ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- O próprio núcleo: a área de toque, sem desenho (a cena desenha por baixo) -->
+    <Style x:Key="BotaoNucleo" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle">
+            <Setter.Value><Style><Setter Property="Control.Template"><Setter.Value><ControlTemplate><Ellipse Margin="-34" Stroke="{StaticResource Text}" StrokeThickness="2" IsHitTestVisible="False"/></ControlTemplate></Setter.Value></Setter></Style></Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value><ControlTemplate TargetType="Button"><Grid><Ellipse Margin="-22" Fill="Transparent"/><ContentPresenter/></Grid></ControlTemplate></Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Barra de título -->
+    <Style x:Key="TitleButton" TargetType="Button">
+        <Setter Property="Width" Value="44"/>
+        <Setter Property="Height" Value="40"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSoft}"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocoDentro}"/>
+        <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="b" Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="#14FFFFFF"/>
+                            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="CloseButton" TargetType="Button" BasedOn="{StaticResource TitleButton}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="b" Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="#B93A2A"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Uma opção do seletor: a peça acesa que corre por baixo é da classe Segmentos -->
+    <Style x:Key="Segment" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource TextSoft}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="MinHeight" Value="40"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocoDentro}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Text}"/></Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource OnAccent}"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- De onde vem o som: Tag é o ícone -->
+    <!-- Um tema para escolher na apresentação: a foto dele e o nome -->
+    <Style x:Key="CartaoTema" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource TextSoft}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid>
+                        <local:Peca x:Name="b" Background="{StaticResource Tecla}" Sombra="{StaticResource Relevo}" CornerRadius="{StaticResource RFonte}" BorderThickness="2" BorderBrush="Transparent"/>
+                        <ContentPresenter Margin="6"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Tecla2}"/></Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Fonte" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{StaticResource Text}"/>
+        <Setter Property="local:Ui.CorIcone" Value="{StaticResource TextSoft}"/>
+        <Setter Property="local:Ui.CorApoio" Value="{StaticResource TextSoft}"/>
+        <Setter Property="MinHeight" Value="64"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid>
+                        <local:Peca x:Name="b" Background="{StaticResource Tecla}" Sombra="{StaticResource Relevo}" CornerRadius="{StaticResource RFonte}"/>
+                        <DockPanel Margin="12,8,16,8">
+                            <local:Peca x:Name="aro" Width="40" Height="40" CornerRadius="40" Background="{StaticResource Lente}" BorderBrush="{StaticResource Metal}" BorderThickness="{StaticResource AroFio}" Sombra="{StaticResource AroSombra}">
+                                <local:Ico Data="{TemplateBinding Tag}" Width="16" Height="16"/>
+                            </local:Peca>
+                            <ContentPresenter Margin="16,0,0,0" VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Tecla2}"/></Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="{StaticResource Acrilico}"/>
+                            <Setter TargetName="b" Property="Sombra" Value="{StaticResource Aceso}"/>
+                            <Setter Property="Foreground" Value="{StaticResource OnAccent}"/>
+                            <Setter Property="local:Ui.CorIcone" Value="{StaticResource FonteIcone}"/>
+                            <Setter Property="local:Ui.CorApoio" Value="{StaticResource FonteTinta}"/>
+                            <Setter TargetName="aro" Property="BorderBrush" Value="{StaticResource FonteAro}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Uma música na lista -->
+    <Style x:Key="Musica" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Text}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocoDentro}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="b" Padding="8" CornerRadius="{StaticResource RMusica}" Background="{TemplateBinding Background}"><ContentPresenter/></Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Vidro}"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <!-- Uma capa na prateleira: sobe 3 px ao apontar -->
+    <Style x:Key="CapaBotao" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Foco}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent"><Grid x:Name="g"><Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform><ContentPresenter/></Grid></Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="g" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="-3" Duration="0:0:0.25"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="g" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="0" Duration="0:0:0.25"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Campo de texto -->
+    <Style x:Key="Field" TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource BuscaFundo}"/>
+        <Setter Property="Foreground" Value="{StaticResource Text}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource Text}"/>
+        <Setter Property="SelectionBrush" Value="{StaticResource Faint}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BuscaFio}"/>
+        <Setter Property="Padding" Value="12,0"/>
+        <Setter Property="MinHeight" Value="44"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Grid>
+                        <local:Peca Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{StaticResource BuscaFioLargura}" Sombra="{StaticResource BuscaSombra}" CornerRadius="{StaticResource RBusca}"/>
+                        <Border x:Name="foco" Margin="-3" CornerRadius="{StaticResource RBusca}" BorderBrush="{StaticResource Text}" BorderThickness="2" Visibility="Hidden"/>
+                        <!-- o TextBox já aplica o Padding aqui: repetir na margem dobra o recuo -->
+                        <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="foco" Property="Visibility" Value="Visible"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Tecla desenhada (atalho) -->
+    <Style x:Key="Key" TargetType="local:Peca">
+        <Setter Property="Background" Value="{StaticResource KbdFundo}"/>
+        <Setter Property="Sombra" Value="{StaticResource KbdSombra}"/>
+        <Setter Property="CornerRadius" Value="{StaticResource RKbd}"/>
+        <Setter Property="Padding" Value="{StaticResource KbdDentro}"/>
+        <Setter Property="Margin" Value="0,0,8,8"/>
+    </Style>
+
+    <!-- Dica (tooltip) -->
+    <Style TargetType="ToolTip">
+        <Setter Property="Foreground" Value="{StaticResource Text}"/>
+        <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="MaxWidth" Value="300"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToolTip">
+                    <Border Background="{StaticResource Surface2}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="8" Padding="10,7">
+                        <ContentPresenter><ContentPresenter.Resources><Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style></ContentPresenter.Resources></ContentPresenter>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Rolagem discreta -->
+    <Style TargetType="ScrollBar">
+        <Setter Property="Width" Value="10"/>
+        <Setter Property="MinWidth" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Grid Background="Transparent"><Track x:Name="PART_Track" IsDirectionReversed="True">
+                        <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/></Track.DecreaseRepeatButton>
+                        <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton>
+                        <Track.Thumb>
+                            <Thumb MinHeight="32">
+                                <Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="Transparent"><Border x:Name="t" Width="5" CornerRadius="3" Background="#30FFFFFF"/></Border>
+                                    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="t" Property="Background" Value="#60FFFFFF"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Thumb.Template>
+                            </Thumb>
+                        </Track.Thumb>
+                    </Track></Grid>
+                    <!-- sem o que rolar, a barra some mas guarda o lugar -->
+                    <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter TargetName="PART_Track" Property="Visibility" Value="Hidden"/></Trigger></ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Ícones (traço, num quadro de 24) -->
+    <Geometry x:Key="IcoWave">M4,10 v4 M8,7 v10 M12,4 v16 M16,8 v8 M20,10.5 v3</Geometry>
+    <Geometry x:Key="IcoBack">M15,5 l-7,7 7,7</Geometry>
+    <Geometry x:Key="IcoSettings">M4,7 h9 M19,7 h1 M4,17 h1 M11,17 h9 M16,4.5 v5 M8,14.5 v5</Geometry>
+    <Geometry x:Key="IcoMin">M5,12 h14</Geometry>
+    <Geometry x:Key="IcoMax">M6,6 h12 v12 H6 z</Geometry>
+    <Geometry x:Key="IcoRestore">M5,9 h10 v10 H5 z M9,9 V5 h10 v10 h-4</Geometry>
+    <Geometry x:Key="IcoClose">M6,6 l12,12 M18,6 L6,18</Geometry>
+    <Geometry x:Key="IcoMini">M4,5 h16 v14 H4 z M12,13 h5 v3 h-5 z</Geometry>
+    <Geometry x:Key="IcoCopy">M9,9 h11 v11 H9 z M15,9 V4 H4 v11 h5</Geometry>
+    <Geometry x:Key="IcoTrash">M4,7 h16 M9,7 V4 h6 v3 M6,7 l1,13 h10 l1,-13</Geometry>
+    <Geometry x:Key="IcoSearch">M11,4 a7,7 0 1 0 0,14 7,7 0 0 0 0,-14 z M16,16 l4,4</Geometry>
+    <Geometry x:Key="IcoMonitor">M3,5 h18 v11 H3 z M9,20 h6 M12,16 v4</Geometry>
+    <Geometry x:Key="IcoExternal">M14,4 h6 v6 M20,4 l-9,9 M18,14 v6 H4 V6 h6</Geometry>
+    <Geometry x:Key="IcoExpand">M14,4 h6 v6 M20,4 l-7,7 M10,20 H4 v-6 M4,20 l7,-7</Geometry>
+    <Geometry x:Key="IcoReset">M5,5 v5 h5 M5.5,10 a7.5,7.5 0 1 1 -1,5</Geometry>
+    <Geometry x:Key="IcoPlay">M8,5 L19,12 L8,19 Z</Geometry>
+    <Geometry x:Key="IcoAntes">M16.5,6 V18 L7,12 Z</Geometry>
+    <Geometry x:Key="IcoDepois">M7.5,6 V18 L17,12 Z</Geometry>
+    <Geometry x:Key="IcoStop">M7,7 h10 v10 H7 z</Geometry>
+    <Geometry x:Key="IcoRepair">M14.5,6.5 a4,4 0 0 0 -5.3,5.3 L4,17 v3 h3 l5.2,-5.2 a4,4 0 0 0 5.3,-5.3 L15,12 l-3,-3 z</Geometry>
+    <Geometry x:Key="IcoEdit">M4,20 l1,-4 L16,5 l3,3 L8,19 z</Geometry>
+    <Geometry x:Key="IcoChoose">M8,10 l4,-4 4,4 M8,14 l4,4 4,-4</Geometry>
+    <Geometry x:Key="IcoPower">M12,3 v8 M7,6.3 a8,8 0 1 0 10,0</Geometry>
+    <Geometry x:Key="IcoStar">M12,3.5 L14.6,9 20.5,9.8 16.2,13.9 17.3,19.8 12,16.9 6.7,19.8 7.8,13.9 3.5,9.8 9.4,9 Z</Geometry>
+    <Geometry x:Key="IcoCheck">M5,12 L10,17 L19,7</Geometry>
+    <Geometry x:Key="IcoInfo">M12,3 A9,9 0 1 1 11.99,3 Z M12,8 L12,8.5 M12,11 L12,16</Geometry>
+</ResourceDictionary>

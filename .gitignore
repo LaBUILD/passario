@@ -1,0 +1,15 @@
+bin/
+obj/
+Programa-PassarIO/
+*.zip
+*.exe
+.vs/
+*.user
+__pycache__/
+# dados do aplicativo: nunca versionar
+configuracoes.json
+historico.json
+erro.txt
+*.log
+.env*
+.claude/

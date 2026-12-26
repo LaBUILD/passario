@@ -1,0 +1,4 @@
+PassarIO 0.7.0 — Copyright © 2026 La.BUILD — GPL-3.0-only, sem qualquer garantia (veja LICENSE.txt).
+
+Permissão adicional para o DirectML: veja LICENSE-EXCEPTION.txt.
+Código-fonte correspondente: no projeto PassarIO da La.BUILD no GitHub, na marca (tag) desta versão.

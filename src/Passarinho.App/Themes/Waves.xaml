@@ -1,0 +1,197 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:local="clr-namespace:Passarinho.App">
+    <!-- Waves: laca escura, metal e acrílico âmbar. Valores de Redesign-Nucleo/estilo.css. O metal em volta (degradê cônico) é criado em Tema.cs -->
+    <!-- Cores -->
+    <SolidColorBrush x:Key="Bg" Color="#081018"/>
+    <SolidColorBrush x:Key="Folha" Color="#0B141D"/>
+    <SolidColorBrush x:Key="Accent" Color="#F6B23E"/>
+    <SolidColorBrush x:Key="AccentHover" Color="#FFC461"/>
+    <SolidColorBrush x:Key="OnAccent" Color="#1A1205"/>
+    <SolidColorBrush x:Key="Text" Color="#F6F8FB"/>
+    <SolidColorBrush x:Key="TextSoft" Color="#B4BDC9"/>
+    <SolidColorBrush x:Key="Muted" Color="#B4BDC9"/>
+    <SolidColorBrush x:Key="Faint" Color="#8390A0"/>
+    <SolidColorBrush x:Key="Danger" Color="#FFA08C"/>
+    <SolidColorBrush x:Key="Teal" Color="#7FD8B4"/>
+    <SolidColorBrush x:Key="TealSoft" Color="#13302A"/>
+    <SolidColorBrush x:Key="Surface" Color="#0B1620"/>
+    <SolidColorBrush x:Key="Surface2" Color="#1C2937"/>
+    <SolidColorBrush x:Key="SurfaceDeep" Color="#050B12"/>
+    <SolidColorBrush x:Key="Line" Color="#33414F"/>
+    <SolidColorBrush x:Key="LineSoft" Color="#14FFFFFF"/>
+    <SolidColorBrush x:Key="AccentSoft" Color="#2B2210"/>
+    <SolidColorBrush x:Key="AccentLine" Color="#6B4A17"/>
+    <SolidColorBrush x:Key="Vidro" Color="#12FFFFFF"/>
+    <SolidColorBrush x:Key="Vidro2" Color="#1FFFFFFF"/>
+    <SolidColorBrush x:Key="Lado" Color="#E80E1823"/>
+    <SolidColorBrush x:Key="Dialogo" Color="#15222F"/>
+    <SolidColorBrush x:Key="Veu" Color="#D9050A10"/>
+    <SolidColorBrush x:Key="FonteTinta" Color="#4A3000"/>
+
+    <!-- Materiais -->
+    <LinearGradientBrush x:Key="Tecla" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#22313F" Offset="0"/><GradientStop Color="#131D28" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Tecla2" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#2D3F50" Offset="0"/><GradientStop Color="#1A2734" Offset="1"/></LinearGradientBrush>
+    <SolidColorBrush x:Key="Poco" Color="#050B12"/>
+    <LinearGradientBrush x:Key="Acrilico" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#FFD07A" Offset="0"/><GradientStop Color="#F6B23E" Offset="0.4"/><GradientStop Color="#DC9526" Offset="1"/></LinearGradientBrush>
+    <RadialGradientBrush x:Key="Lente" Center="0.36,0.24" GradientOrigin="0.36,0.24" RadiusX="1" RadiusY="1"><GradientStop Color="#263441" Offset="0"/><GradientStop Color="#080E15" Offset="0.64"/></RadialGradientBrush>
+    <local:Sombras x:Key="Relevo">inset 0 1px 0 #ffffff2b, inset 0 -1px 0 #00000080, 0 0 0 1px #03070c, 0 3px 6px -1px #000000a6</local:Sombras>
+    <local:Sombras x:Key="Funda">inset 0 3px 7px #000000b8, 0 0 0 1px #03070c</local:Sombras>
+    <local:Sombras x:Key="BordaPoco">inset 0 2px 5px #000000cc, 0 1px 0 #ffffff17</local:Sombras>
+    <local:Sombras x:Key="Aceso">inset 0 1px 0 #ffefc9, inset 0 -1px 0 #8f5a10, 0 0 0 1px #03070c, 0 5px 14px -5px #f6b23e80</local:Sombras>
+    <local:Sombras x:Key="AroSombra">0 0 0 1px #03070c, 0 2px 4px #00000080</local:Sombras>
+    <local:Sombras x:Key="ServicoSombra">inset 0 1px 0 #ffffff21, inset 0 -1px 0 #00000080</local:Sombras>
+    <local:Sombras x:Key="BuscaSombra">inset 0 2px 5px #000000cc</local:Sombras>
+    <local:Sombras x:Key="KbdSombra">inset 0 1px 0 #ffffff33, 0 0 0 1px #03070c, 0 3px 0 #0b131b, 0 4px 0 1px #03070c, 0 7px 8px #00000080</local:Sombras>
+    <local:Sombras x:Key="DialogoSombra">inset 0 1px 0 #ffffff1f</local:Sombras>
+    <LinearGradientBrush x:Key="KbdFundo" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#22313F" Offset="0"/><GradientStop Color="#131D28" Offset="1"/></LinearGradientBrush>
+    <SolidColorBrush x:Key="BuscaFundo" Color="#050B12"/>
+    <SolidColorBrush x:Key="BuscaFio" Color="#61707F"/>
+    <Thickness x:Key="BuscaFioLargura">1</Thickness>
+    <Thickness x:Key="AroFio">3</Thickness>
+    <Thickness x:Key="LinhaForte">0</Thickness>
+    <sys:Double x:Key="Clareia">0.09</sys:Double>
+    <sys:Double x:Key="Escurece">0.07</sys:Double>
+    <SolidColorBrush x:Key="LadoTecla" Color="#1B2733"/>
+    <SolidColorBrush x:Key="FonteIcone" Color="#F6B23E"/>
+    <FontWeight x:Key="PesoServico">SemiBold</FontWeight>
+
+    <!-- Cantos -->
+    <CornerRadius x:Key="RButton">14</CornerRadius>
+    <CornerRadius x:Key="RMenor">10</CornerRadius>
+    <CornerRadius x:Key="RBusca">12</CornerRadius>
+    <CornerRadius x:Key="RSeg">14</CornerRadius>
+    <CornerRadius x:Key="RSegDentro">10</CornerRadius>
+    <CornerRadius x:Key="RFonte">16</CornerRadius>
+    <CornerRadius x:Key="RServico">12</CornerRadius>
+    <CornerRadius x:Key="RServicos">18</CornerRadius>
+    <CornerRadius x:Key="RMesa">34</CornerRadius>
+    <CornerRadius x:Key="RFonteAtual">28</CornerRadius>
+    <CornerRadius x:Key="RMusica">12</CornerRadius>
+    <CornerRadius x:Key="RCapa">6</CornerRadius>
+    <CornerRadius x:Key="RCard">14</CornerRadius>
+    <CornerRadius x:Key="RSmall">8</CornerRadius>
+    <CornerRadius x:Key="RDialogo">18</CornerRadius>
+    <CornerRadius x:Key="RAviso">12</CornerRadius>
+    <CornerRadius x:Key="RMini">20</CornerRadius>
+    <CornerRadius x:Key="RMiniIco">12</CornerRadius>
+    <CornerRadius x:Key="RKbd">9</CornerRadius>
+    <Thickness x:Key="KbdDentro">13,10,13,11</Thickness>
+    <Thickness x:Key="ServicosDentro">6</Thickness>
+    <Thickness x:Key="MesaDentro">6</Thickness>
+
+    <Style x:Key="Energia" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+        <Setter Property="local:Ui.CorIcone" Value="{DynamicResource Accent}"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource Foco}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Width="56" Height="56">
+                        <Ellipse x:Name="laminas" Fill="{StaticResource Laminas}" RenderTransformOrigin="0.5,0.5"><Ellipse.RenderTransform><RotateTransform/></Ellipse.RenderTransform></Ellipse>
+                        <Ellipse x:Name="acesas" Fill="{StaticResource LaminasAcesas}" Opacity="0" RenderTransformOrigin="0.5,0.5"><Ellipse.RenderTransform><RotateTransform/></Ellipse.RenderTransform></Ellipse>
+                        <ContentControl x:Name="aro" Style="{DynamicResource Aro}" Width="45" Height="45" Content="{TemplateBinding Content}"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="acesas" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetName="laminas" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetName="laminas" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="30" Duration="0:0:0.5"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetName="acesas" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="30" Duration="0:0:0.5"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="acesas" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetName="laminas" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetName="laminas" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="0" Duration="0:0:0.5"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetName="acesas" Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" To="0" Duration="0:0:0.5"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="aro" Property="Opacity" Value="0.75"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Switch" TargetType="CheckBox">
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource Foco}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <Grid Width="56" Height="32" Background="Transparent">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CheckStates">
+                                    <VisualStateGroup.Transitions>
+                                        <VisualTransition GeneratedDuration="0:0:0.28"><VisualTransition.GeneratedEasingFunction><PowerEase Power="3" EasingMode="EaseOut"/></VisualTransition.GeneratedEasingFunction></VisualTransition>
+                                    </VisualStateGroup.Transitions>
+                                    <VisualState x:Name="Unchecked"/>
+                                    <VisualState x:Name="Checked"><Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="luz" Storyboard.TargetProperty="Opacity" To="1" Duration="0"/>
+                                        <DoubleAnimation Storyboard.TargetName="t" Storyboard.TargetProperty="X" To="24" Duration="0"/>
+                                    </Storyboard></VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                        <local:Peca Background="{StaticResource Poco}" Sombra="{StaticResource BordaPoco}" CornerRadius="16"/>
+                        <local:Peca x:Name="luz" Background="{StaticResource Acrilico}" Sombra="{StaticResource Aceso}" CornerRadius="16" Opacity="0"/>
+                        <local:Peca x:Name="bola" Width="24" Height="24" CornerRadius="12" HorizontalAlignment="Left" Margin="4,0,0,0" BorderBrush="{StaticResource MetalClaro}" BorderThickness="3" Background="{StaticResource Lente}" Sombra="0 0 0 1px #03070c, 0 2px 4px #000000a6">
+                            <local:Peca.RenderTransform><TranslateTransform x:Name="t"/></local:Peca.RenderTransform>
+                        </local:Peca>
+                    </Grid>
+                    <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger></ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Radio" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource Foco}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid Background="Transparent">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <local:Peca x:Name="i" Width="24" Height="24" Margin="0,8,0,0" CornerRadius="12" VerticalAlignment="Top" BorderBrush="{StaticResource MetalClaro}" BorderThickness="3" Background="{StaticResource Lente}" Sombra="{StaticResource AroSombra}"/>
+                        <ContentPresenter Grid.Column="1" Margin="12,8,0,8" VerticalAlignment="Top"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="i" Property="BorderBrush" Value="{StaticResource Metal}"/>
+                            <Setter TargetName="i" Property="Background"><Setter.Value><RadialGradientBrush RadiusX="0.71" RadiusY="0.71"><GradientStop Color="#FFE0A0" Offset="0"/><GradientStop Color="#F6B23E" Offset="0.34"/><GradientStop Color="#6B430C" Offset="0.58"/><GradientStop Color="#080E15" Offset="0.74"/></RadialGradientBrush></Setter.Value></Setter>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Servico" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource Foco}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="FontWeight" Value="{DynamicResource PesoServico}"/>
+        <Setter Property="local:Ui.CorIcone" Value="{DynamicResource Faint}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid RenderTransformOrigin="0.5,0.5">
+                        <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
+                        <local:Peca x:Name="b" Background="{DynamicResource Tecla}" Sombra="{DynamicResource ServicoSombra}" CornerRadius="{DynamicResource RServico}"/>
+                        <DockPanel Margin="12,0,14,0">
+                            <Grid Width="4" VerticalAlignment="Center">
+                                <Border x:Name="brilho" Margin="-5,-4" CornerRadius="7" Background="{TemplateBinding Background}" Opacity="0"/>
+                                <Border x:Name="lam" Height="20" CornerRadius="2" Background="{TemplateBinding Background}" Opacity="0.6"/>
+                            </Grid>
+                            <ContentPresenter VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        </DockPanel>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="b" Property="Background" Value="{DynamicResource Tecla2}"/>
+                            <Setter Property="local:Ui.CorIcone" Value="{DynamicResource Text}"/>
+                            <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="lam" Storyboard.TargetProperty="Height" To="30" Duration="0:0:0.22"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetName="lam" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetName="brilho" Storyboard.TargetProperty="Opacity" To="0.18" Duration="0:0:0.15"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                            <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="lam" Storyboard.TargetProperty="Height" To="20" Duration="0:0:0.22"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetName="lam" Storyboard.TargetProperty="Opacity" To="0.6" Duration="0:0:0.15"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetName="brilho" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15"><DoubleAnimation.EasingFunction><PowerEase Power="3"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Sombra" Value="{DynamicResource Funda}"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
